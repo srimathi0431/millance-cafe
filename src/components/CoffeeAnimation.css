@@ -1,0 +1,367 @@
+.coffee-journey {
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0;
+  position: relative;
+  color: #382515;
+  text-align: center;
+  background: transparent;
+  overflow: hidden;
+}
+
+.journey-visual {
+  height: auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  margin-bottom: 5px;
+}
+
+.coffee-journey-gif {
+  max-width: 280px;
+  max-height: 220px;
+  width: auto;
+  height: auto;
+  border-radius: 15px;
+  filter: drop-shadow(0 8px 15px rgba(121, 80, 36, 0.25));
+  object-fit: contain;
+}
+
+.coffee-art {
+  width: 145px;
+  height: 145px;
+  overflow: visible;
+  filter: drop-shadow(0 8px 8px #79502422);
+}
+
+@keyframes visualEnter {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(.85);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Seed animation */
+.sack-bean {
+  width: 19px;
+  position: absolute;
+  animation: beanBounce 1.5s infinite ease-in-out;
+}
+
+.sack-bean-0 { left: 55px; top: 28px; }
+.sack-bean-1 { left: 73px; top: 22px; animation-delay: .2s; }
+.sack-bean-2 { left: 92px; top: 30px; animation-delay: .4s; }
+.sack-bean-3 { left: 64px; top: 44px; animation-delay: .6s; }
+.sack-bean-4 { left: 85px; top: 43px; animation-delay: .8s; }
+.sack-bean-5 { left: 45px; top: 42px; animation-delay: .3s; }
+.sack-bean-6 { left: 104px; top: 43px; animation-delay: .5s; }
+
+@keyframes beanBounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-7px); }
+}
+
+.floating-beans {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.floating-bean {
+  position: absolute;
+  width: 20px;
+  height: 25px;
+  animation: beanCollect 1.8s infinite ease-in;
+}
+
+.float-0 { left: 8px; top: 15px; }
+.float-1 { right: 5px; top: 20px; animation-delay: .3s; }
+.float-2 { left: 15px; bottom: 20px; animation-delay: .6s; }
+.float-3 { right: 15px; bottom: 18px; animation-delay: .9s; }
+.float-4 { left: 65px; top: 0; animation-delay: 1.2s; }
+
+@keyframes beanCollect {
+  0% {
+    opacity: 0;
+    transform: translateY(-15px) rotate(-30deg) scale(.5);
+  }
+  35% { opacity: 1; }
+  100% {
+    opacity: 0;
+    transform: translate(25px, 60px) rotate(160deg) scale(.3);
+  }
+}
+
+/* Grinder */
+.grinder-blade {
+  transform-origin: 90px 36px;
+  animation: bladeRotate .8s linear infinite;
+}
+
+@keyframes bladeRotate {
+  to { transform: rotate(360deg); }
+}
+
+.falling-powder {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 90px;
+  height: 60px;
+  pointer-events: none;
+}
+
+.powder-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: #78401A;
+  position: absolute;
+  top: 0;
+  animation: powderFall .8s infinite ease-in;
+}
+
+.dot-0 { left: 40%; }
+.dot-1 { left: 46%; animation-delay: .1s; }
+.dot-2 { left: 52%; animation-delay: .2s; }
+.dot-3 { left: 58%; animation-delay: .3s; }
+.dot-4 { left: 64%; animation-delay: .4s; }
+.dot-5 { left: 48%; animation-delay: .5s; }
+.dot-6 { left: 55%; animation-delay: .6s; }
+
+@keyframes powderFall {
+  0% {
+    transform: translateY(-5px) scale(.5);
+    opacity: 0;
+  }
+  30% { opacity: 1; }
+  100% {
+    transform: translateY(45px) scale(1);
+    opacity: 0;
+  }
+}
+
+/* Brewing - Layered Coffee */
+.coffee-base-layer {
+  animation: fillBase 2.5s ease-in-out infinite;
+}
+
+.coffee-mid-layer {
+  animation: fillMid 2.5s ease-in-out infinite;
+  animation-delay: 0.3s;
+}
+
+.milk-foam-layer {
+  animation: fillFoam 2.5s ease-in-out infinite;
+  animation-delay: 0.6s;
+}
+
+.crema-layer {
+  animation: cremaGlow 2.5s ease-in-out infinite;
+  animation-delay: 0.9s;
+}
+
+@keyframes fillBase {
+  0%, 20% { 
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  40%, 100% { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fillMid {
+  0%, 20% { 
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  40%, 100% { 
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fillFoam {
+  0%, 20% { 
+    opacity: 0;
+    transform: translateY(10px) scale(0.9);
+  }
+  40%, 100% { 
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes cremaGlow {
+  0%, 30% { 
+    opacity: 0;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  100% { 
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+.steam-lines {
+  fill: none;
+  stroke: #C79B58;
+  stroke-width: 3;
+  stroke-linecap: round;
+  animation: steamMove 1.5s infinite;
+}
+
+@keyframes steamMove {
+  0% { opacity: .2; transform: translateY(8px); }
+  50% { opacity: 1; }
+  100% { opacity: .2; transform: translateY(-9px); }
+}
+
+/* Serving */
+.visual-3 .coffee-art {
+  animation: cupFloat 1.6s infinite ease-in-out alternate;
+}
+
+@keyframes cupFloat {
+  to { transform: translateY(-8px); }
+}
+
+/* Delivery */
+.delivery-moving {
+  animation: deliveryMove 1.8s infinite ease-in-out alternate;
+}
+
+@keyframes deliveryMove {
+  from { transform: translateX(-13px); }
+  to { transform: translateX(13px); }
+}
+
+/* Labels and progress */
+.journey-current-label {
+  font-size: 16px;
+  font-weight: 800;
+  color: #98651E;
+  margin: 0 0 22px;
+  animation: visualEnter .4s ease;
+}
+
+.journey-line {
+  height: 3px;
+  width: 90%;
+  margin: 0 auto;
+  background: #E7D9BF;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.journey-line-fill {
+  height: 100%;
+  background: #D39A31;
+  transition: width .6s ease;
+}
+
+.journey-steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 3px;
+}
+
+.journey-step {
+  flex: 1;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: #9B8C78;
+  cursor: pointer;
+  font: inherit;
+}
+
+.journey-dot {
+  width: 31px;
+  height: 31px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  border: 2px solid #D9C7A6;
+  border-radius: 50%;
+  background: #FFF9ED;
+  color: #94713C;
+  font-size: 12px;
+  font-weight: 800;
+  transition: .4s;
+}
+
+.journey-step.selected .journey-dot {
+  background: #17324B;
+  border-color: #D9A33A;
+  color: #FFD477;
+  transform: scale(1.18);
+  box-shadow: 0 0 14px #D7A23A55;
+}
+
+.journey-step.done .journey-dot {
+  background: #D7A23A;
+  color: #fff;
+}
+
+.journey-name {
+  font-size: 10px;
+  line-height: 1.3;
+  font-weight: 600;
+}
+
+.journey-step.selected .journey-name {
+  color: #8D5A16;
+  font-weight: 800;
+}
+
+.journey-progress {
+  width: 90%;
+  height: 6px;
+  margin: 20px auto 0;
+  background: #E8DDCB;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+.journey-progress div {
+  height: 100%;
+  background: linear-gradient(90deg, #B77B1B, #F3C65D);
+  border-radius: inherit;
+  transition: width .5s ease;
+}
+
+.journey-count {
+  color: #694522;
+  font-size: 13px;
+  font-weight: 800;
+  margin: 10px 0 0;
+}
+
+@media(max-width: 380px) {
+  .journey-name {
+    font-size: 8px;
+  }
+  .journey-dot {
+    width: 26px;
+    height: 26px;
+  }
+}

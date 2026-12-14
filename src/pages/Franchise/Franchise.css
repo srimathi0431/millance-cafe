@@ -1,7 +1,7 @@
 /* Franchise Section */
 .franchise-section {
   padding: 100px 0;
-  background: linear-gradient(135deg, var(--deep-burgundy) 0%, var(--dark-burgundy) 100%);
+  background: var(--warm-cream);
   min-height: 100vh;
 }
 
@@ -12,15 +12,15 @@
 }
 
 .franchise-main-title {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Playfair Display', serif;
   font-size: 48px;
-  color: var(--champagne-gold);
+  color: var(--dark-coffee);
   margin-bottom: 10px;
 }
 
 .franchise-tagline {
   font-size: 20px;
-  color: var(--light-gold);
+  color: var(--coffee-text);
   margin-bottom: 30px;
 }
 
@@ -34,102 +34,152 @@
 
 .highlight-item {
   font-size: 16px;
-  color: var(--warm-cream);
+  color: var(--dark-coffee);
   font-weight: 500;
 }
 
 .franchise-investment-box {
-  background: linear-gradient(135deg, rgba(214, 163, 61, 0.3), rgba(244, 213, 138, 0.2));
+  background: var(--light-beige);
   padding: 25px 40px;
   border-radius: 15px;
-  border: 2px solid var(--champagne-gold);
+  border: 2px solid var(--rich-gold);
   display: inline-block;
 }
 
 .franchise-investment-box h2 {
   font-size: 32px;
-  color: var(--light-gold);
+  color: var(--rich-gold);
   margin: 0;
   font-weight: 800;
 }
 
-/* Block Styling */
+/* Block Styling - Scroll Based Animation */
 .franchise-block {
-  background: rgba(75, 7, 21, 0.4);
-  padding: 35px;
-  border-radius: 15px;
-  border: 2px solid var(--champagne-gold);
-  margin-bottom: 30px;
+  background: var(--pure-white);
+  padding: 30px 40px 25px 40px;
+  border-radius: 12px;
+  border: 2px solid var(--light-beige);
+  margin-bottom: 25px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.6s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.franchise-block.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.franchise-block.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.franchise-block:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(217, 154, 22, 0.15);
+  border-color: var(--rich-gold);
+}
+
+@keyframes slideInUp {
+  0% {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 .block-title {
-  font-family: 'DM Serif Display', serif;
+  font-family: 'Playfair Display', serif;
   font-size: 28px;
-  color: var(--champagne-gold);
-  margin-bottom: 25px;
+  color: var(--dark-coffee);
+  margin-bottom: 20px;
   text-align: center;
 }
 
-/* Investment Table */
+/* Investment Table - Back to Simple */
 .investment-table {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 12px;
+  max-width: 600px;
+  margin: 0 auto;
 }
 
 .investment-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  padding: 15px 20px;
-  background: rgba(0, 0, 0, 0.3);
+  padding: 18px 25px;
+  background: var(--light-beige);
   border-radius: 8px;
-  border: 1px solid rgba(214, 163, 61, 0.3);
+  border: 1px solid var(--champagne-gold);
+  transition: all 0.3s ease;
+}
+
+.investment-row:hover {
+  transform: translateY(-3px);
+  border-color: var(--rich-gold);
+  box-shadow: 0 5px 15px rgba(217, 154, 22, 0.15);
 }
 
 .investment-row.highlight {
-  background: linear-gradient(135deg, rgba(214, 163, 61, 0.2), rgba(244, 213, 138, 0.1));
-  border: 2px solid var(--champagne-gold);
+  background: var(--champagne-gold);
+  border: 2px solid var(--rich-gold);
   font-weight: 700;
-  font-size: 18px;
+  font-size: 20px;
 }
 
 .investment-row .category {
-  color: var(--warm-cream);
-  font-size: 16px;
+  color: var(--dark-coffee);
+  font-size: 17px;
 }
 
 .investment-row .amount {
-  color: var(--light-gold);
-  font-size: 16px;
+  color: var(--rich-gold);
+  font-size: 17px;
   font-weight: 600;
 }
 
 .investment-row.highlight .category,
 .investment-row.highlight .amount {
-  color: var(--champagne-gold);
+  color: var(--dark-coffee);
 }
 
 /* What We Provide Grid */
 .provide-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 12px;
+  max-width: 900px;
+  margin: 0 auto;
 }
 
 .provide-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
-  background: rgba(0, 0, 0, 0.3);
+  gap: 12px;
+  padding: 15px 18px;
+  background: var(--light-beige);
   border-radius: 8px;
-  color: var(--warm-cream);
+  border: 1px solid var(--champagne-gold);
+  color: var(--dark-coffee);
   font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.provide-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--rich-gold);
+  box-shadow: 0 5px 15px rgba(217, 154, 22, 0.15);
 }
 
 .check-icon {
-  color: var(--champagne-gold);
+  color: var(--rich-gold);
   font-size: 20px;
   font-weight: 700;
 }
@@ -137,8 +187,17 @@
 /* Equipment Grid */
 .equipment-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 15px;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  max-width: 900px;
+  margin: 0 auto;
+  padding-bottom: 0;
+}
+
+@media (max-width: 768px) {
+  .equipment-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
 }
 
 .equipment-item {
@@ -146,12 +205,19 @@
   align-items: center;
   gap: 10px;
   padding: 15px;
-  background: rgba(0, 0, 0, 0.3);
+  background: var(--light-beige);
   border-radius: 8px;
-  color: var(--warm-cream);
+  border: 1px solid var(--champagne-gold);
+  color: var(--dark-coffee);
   font-size: 15px;
-  text-align: center;
   justify-content: center;
+  transition: all 0.3s ease;
+}
+
+.equipment-item:hover {
+  transform: translateY(-3px);
+  border-color: var(--rich-gold);
+  box-shadow: 0 5px 15px rgba(217, 154, 22, 0.15);
 }
 
 .equip-icon {
@@ -162,153 +228,242 @@
 .two-column-layout {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
-  margin-bottom: 30px;
+  gap: 15px;
+  margin-bottom: 15px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.6s ease;
+}
+
+.two-column-layout.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.two-column-layout.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 /* Requirements List */
 .requirements-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .req-item {
-  padding: 12px;
-  background: rgba(0, 0, 0, 0.3);
+  padding: 15px 18px;
+  background: var(--light-beige);
   border-radius: 8px;
-  color: var(--warm-cream);
+  border: 1px solid var(--champagne-gold);
+  color: var(--dark-coffee);
   font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.req-item:hover {
+  transform: translateX(5px);
+  border-color: var(--rich-gold);
 }
 
 .req-item strong {
-  color: var(--champagne-gold);
+  color: var(--rich-gold);
   display: block;
   margin-bottom: 5px;
+  font-size: 16px;
 }
 
 /* Benefits List */
 .benefits-list {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 10px;
 }
 
 .benefit-item {
   display: flex;
   align-items: center;
-  gap: 10px;
-  padding: 12px;
-  background: rgba(0, 0, 0, 0.3);
+  gap: 12px;
+  padding: 15px 18px;
+  background: var(--light-beige);
   border-radius: 8px;
-  color: var(--warm-cream);
+  border: 1px solid var(--champagne-gold);
+  color: var(--dark-coffee);
   font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.benefit-item:hover {
+  transform: translateX(5px);
+  border-color: var(--rich-gold);
 }
 
 .star-icon {
-  color: var(--champagne-gold);
+  color: var(--rich-gold);
   font-size: 20px;
 }
 
 /* Profit Banner */
 .profit-banner {
   text-align: center;
-  background: linear-gradient(135deg, rgba(214, 163, 61, 0.3), rgba(244, 213, 138, 0.2));
-  padding: 40px;
-  border-radius: 15px;
-  border: 2px solid var(--champagne-gold);
-  margin-bottom: 40px;
+  background: var(--light-beige);
+  padding: 20px 25px;
+  border-radius: 8px;
+  border: 2px solid var(--rich-gold);
+  margin-bottom: 25px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.6s ease;
+}
+
+.profit-banner.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.profit-banner.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+.profit-banner:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(217, 154, 22, 0.2);
 }
 
 .profit-banner h2 {
-  font-family: 'DM Serif Display', serif;
-  font-size: 28px;
-  color: var(--champagne-gold);
-  margin-bottom: 15px;
+  font-family: 'Playfair Display', serif;
+  font-size: 24px;
+  color: var(--dark-coffee);
+  margin-bottom: 10px;
 }
 
 .profit-amount {
   font-size: 36px;
   font-weight: 800;
-  color: var(--light-gold);
+  color: var(--rich-gold);
   margin-bottom: 10px;
 }
 
 .profit-note {
   font-size: 14px;
-  color: var(--soft-beige);
+  color: var(--coffee-text);
   max-width: 600px;
   margin: 0 auto;
+  line-height: 1.6;
 }
 
 /* Contact & Enquiry Section */
 .contact-enquiry-section {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 30px;
+  gap: 15px;
+  opacity: 1;
+  transform: translateY(0);
+  transition: all 0.6s ease;
+}
+
+.contact-enquiry-section.animate-on-scroll {
+  opacity: 0;
+  transform: translateY(30px);
+}
+
+.contact-enquiry-section.visible {
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .contact-info,
 .enquiry-form {
-  background: rgba(75, 7, 21, 0.4);
-  padding: 35px;
-  border-radius: 15px;
-  border: 2px solid var(--champagne-gold);
+  background: var(--pure-white);
+  padding: 25px 30px;
+  border-radius: 8px;
+  border: 2px solid var(--light-beige);
+  transition: all 0.3s ease;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.contact-info:hover,
+.enquiry-form:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 10px 30px rgba(217, 154, 22, 0.15);
+  border-color: var(--rich-gold);
 }
 
 .contact-details {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 6px;
 }
 
 .contact-item {
   display: flex;
   align-items: center;
   gap: 10px;
-  padding: 12px;
-  background: rgba(0, 0, 0, 0.3);
-  border-radius: 8px;
-  color: var(--warm-cream);
-  font-size: 16px;
+  padding: 12px 15px;
+  background: var(--light-beige);
+  border-radius: 6px;
+  border: 1px solid var(--champagne-gold);
+  color: var(--dark-coffee);
+  font-size: 15px;
+  transition: all 0.3s ease;
+}
+
+.contact-item:hover {
+  transform: translateX(5px);
+  border-color: var(--rich-gold);
 }
 
 .contact-icon {
-  font-size: 24px;
+  font-size: 20px;
 }
 
 /* Enquiry Form */
 .enquiry-form form {
   display: flex;
   flex-direction: column;
-  gap: 15px;
+  gap: 8px;
 }
 
-.enquiry-form input {
-  padding: 15px;
-  border-radius: 8px;
-  border: 2px solid var(--champagne-gold);
-  background: rgba(0, 0, 0, 0.3);
-  color: var(--warm-cream);
-  font-size: 16px;
-  font-family: 'Montserrat', sans-serif;
+.enquiry-form input,
+.enquiry-form select {
+  padding: 12px 15px;
+  border-radius: 6px;
+  border: 2px solid var(--light-beige);
+  background: var(--light-beige);
+  color: var(--dark-coffee);
+  font-size: 15px;
+  font-family: 'Poppins', sans-serif;
+  transition: all 0.3s ease;
+}
+
+.enquiry-form select {
+  cursor: pointer;
+}
+
+.enquiry-form select option {
+  background: var(--light-beige);
+  color: var(--dark-coffee);
 }
 
 .enquiry-form input::placeholder {
-  color: var(--soft-beige);
-  opacity: 0.7;
+  color: var(--coffee-text);
+  opacity: 0.6;
 }
 
-.enquiry-form input:focus {
+.enquiry-form input:focus,
+.enquiry-form select:focus {
   outline: none;
-  border-color: var(--light-gold);
-  background: rgba(0, 0, 0, 0.5);
+  border-color: var(--rich-gold);
+  background: var(--warm-cream);
+  transform: scale(1.02);
 }
 
 .enquiry-form button {
   margin-top: 10px;
-  font-size: 18px;
-  padding: 15px;
+  font-size: 16px;
+  padding: 14px 30px;
 }
 
 /* Responsive */
@@ -381,78 +536,51 @@
 }
 
 
-/* Modal Styles */
+/* Modal Styles - Full Page */
 .franchise-modal-overlay {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   bottom: 0;
-  background: rgba(0, 0, 0, 0.85);
+  background: var(--warm-cream);
   z-index: 9999;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 20px;
+  overflow-y: auto;
   animation: fadeIn 0.3s ease;
 }
 
 .franchise-modal-content {
-  background: linear-gradient(135deg, var(--deep-burgundy) 0%, var(--dark-burgundy) 100%);
-  border-radius: 20px;
-  border: 3px solid var(--champagne-gold);
-  max-width: 1200px;
-  width: 100%;
-  max-height: 90vh;
+  min-height: 100vh;
   position: relative;
-  animation: slideUp 0.4s ease;
-  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+  padding: 80px 20px 40px;
 }
 
 .modal-close-btn {
-  position: absolute;
+  position: fixed;
   top: 20px;
   right: 20px;
-  width: 40px;
-  height: 40px;
+  width: 50px;
+  height: 50px;
   border-radius: 50%;
   background: var(--champagne-gold);
   color: var(--dark-burgundy);
   border: none;
-  font-size: 24px;
+  font-size: 28px;
   font-weight: 700;
   cursor: pointer;
-  z-index: 10;
+  z-index: 10000;
   transition: all 0.3s ease;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
 }
 
 .modal-close-btn:hover {
   background: var(--light-gold);
-  transform: rotate(90deg);
+  transform: rotate(90deg) scale(1.1);
 }
 
 .franchise-modal-scroll {
-  max-height: 90vh;
-  overflow-y: auto;
-  padding: 60px 40px 40px;
-}
-
-.franchise-modal-scroll::-webkit-scrollbar {
-  width: 10px;
-}
-
-.franchise-modal-scroll::-webkit-scrollbar-track {
-  background: rgba(0, 0, 0, 0.3);
-  border-radius: 10px;
-}
-
-.franchise-modal-scroll::-webkit-scrollbar-thumb {
-  background: var(--champagne-gold);
-  border-radius: 10px;
-}
-
-.franchise-modal-scroll::-webkit-scrollbar-thumb:hover {
-  background: var(--light-gold);
+  max-width: 1200px;
+  margin: 0 auto;
 }
 
 @keyframes fadeIn {
@@ -464,38 +592,46 @@
   }
 }
 
-@keyframes slideUp {
-  from {
-    opacity: 0;
-    transform: translateY(50px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
-}
-
 /* Modal Responsive */
 @media (max-width: 768px) {
-  .franchise-modal-overlay {
-    padding: 10px;
-  }
-
   .franchise-modal-content {
-    max-height: 95vh;
-    border-radius: 15px;
+    padding: 70px 15px 30px;
   }
 
   .modal-close-btn {
-    top: 10px;
-    right: 10px;
-    width: 35px;
-    height: 35px;
-    font-size: 20px;
+    top: 15px;
+    right: 15px;
+    width: 45px;
+    height: 45px;
+    font-size: 24px;
   }
 
-  .franchise-modal-scroll {
-    padding: 50px 20px 20px;
-    max-height: 95vh;
+  .franchise-block {
+    padding: 20px;
+  }
+
+  .block-title {
+    font-size: 18px;
+    margin-bottom: 15px;
+  }
+
+  .investment-table {
+    gap: 8px;
+  }
+
+  .investment-row {
+    padding: 10px 12px;
+    flex-direction: column;
+    gap: 5px;
+    text-align: center;
+  }
+
+  .investment-row .category,
+  .investment-row .amount {
+    font-size: 13px;
+  }
+
+  .investment-row.highlight {
+    font-size: 14px;
   }
 }

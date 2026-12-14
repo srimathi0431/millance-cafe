@@ -1,18 +1,60 @@
-import { useState } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import './Franchise.css';
 
 const Franchise = ({ isModal = false, onClose }) => {
   const [formData, setFormData] = useState({
+    ownershipType: 'individual',
     name: '',
-    location: '',
-    contact: ''
+    partnerName: '',
+    phone: '',
+    email: '',
+    area: '',
+    address: '',
+    shopLocation: '',
+    squareFeet: '',
+    experience: '',
+    investment: ''
   });
+
+  useEffect(() => {
+    if (!isModal) return;
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+          }
+        });
+      },
+      { threshold: 0.1 }
+    );
+
+    const elements = document.querySelectorAll('.animate-on-scroll');
+    elements.forEach((el) => observer.observe(el));
+
+    return () => {
+      elements.forEach((el) => observer.unobserve(el));
+    };
+  }, [isModal]);
 
   const handleSubmit = (e) => {
     e.preventDefault();
     console.log('Form submitted:', formData);
     alert('Thank you! We will contact you soon.');
-    setFormData({ name: '', location: '', contact: '' });
+    setFormData({ 
+      ownershipType: 'individual',
+      name: '', 
+      partnerName: '',
+      phone: '', 
+      email: '',
+      area: '', 
+      address: '', 
+      shopLocation: '', 
+      squareFeet: '',
+      experience: '',
+      investment: ''
+    });
   };
 
   const handleChange = (e) => {
@@ -20,10 +62,10 @@ const Franchise = ({ isModal = false, onClose }) => {
   };
 
   const investmentBreakdown = [
-    { category: 'Franchise Fee', amount: '₹2,49,000 + 18% GST' },
-    { category: 'Branding', amount: '₹1,00,000' },
-    { category: 'Carpentry, Painting & Electrical', amount: '₹85,000' },
-    { category: 'SS Counters & Tables', amount: '₹1,25,000' },
+    { category: 'Franchise Fee', amount: '' },
+    { category: 'Branding', amount: '' },
+    { category: 'Carpentry, Painting & Electrical', amount: '' },
+    { category: 'SS Counters & Tables', amount: '' },
     { category: 'Total Investment', amount: '₹5,84,000', highlight: true }
   ];
 
@@ -34,7 +76,7 @@ const Franchise = ({ isModal = false, onClose }) => {
     'Staff Training',
     'Menu Design & Branding',
     'Marketing & Sales Support',
-    'Initial Raw Materials (₹40,000 worth)',
+    'Initial Raw Materials',
     'Kitchen Equipment & Utensils',
     'Supplier Connections',
     'Grand Opening Assistance'
@@ -70,8 +112,8 @@ const Franchise = ({ isModal = false, onClose }) => {
 
   if (isModal) {
     return (
-      <div className="franchise-modal-overlay" onClick={onClose}>
-        <div className="franchise-modal-content" onClick={(e) => e.stopPropagation()}>
+      <div className="franchise-modal-overlay">
+        <div className="franchise-modal-content">
           <button className="modal-close-btn" onClick={onClose}>✕</button>
           <div className="franchise-modal-scroll">
             <FranchiseFullContent 
@@ -119,24 +161,8 @@ const FranchiseFullContent = ({
   handleSubmit
 }) => (
   <>
-    {/* Hero Header */}
-    <div className="franchise-hero">
-      <h1 className="franchise-main-title">Franchise Opportunity</h1>
-      <p className="franchise-tagline">Millance Café – Every Bite Has a Heart Beat</p>
-      <div className="franchise-highlights-top">
-        <div className="highlight-item">✓ Own a Millance Café Franchise</div>
-        <div className="highlight-item">✓ Proven Business Model</div>
-        <div className="highlight-item">✓ Strong Customer Demand</div>
-        <div className="highlight-item">✓ High Profit Potential</div>
-        <div className="highlight-item">✓ Complete Setup Support</div>
-      </div>
-      <div className="franchise-investment-box">
-        <h2>Franchise Investment: ₹5,84,000/-</h2>
-      </div>
-    </div>
-
     {/* Investment Breakdown */}
-    <div className="franchise-block">
+    <div className="franchise-block animate-on-scroll">
       <h2 className="block-title">Investment & Cost Details</h2>
       <div className="investment-table">
         {investmentBreakdown.map((item, index) => (
@@ -149,7 +175,7 @@ const FranchiseFullContent = ({
     </div>
 
     {/* What We Provide */}
-    <div className="franchise-block">
+    <div className="franchise-block animate-on-scroll">
       <h2 className="block-title">What We Provide</h2>
       <div className="provide-grid">
         {weProvide.map((item, index) => (
@@ -162,7 +188,7 @@ const FranchiseFullContent = ({
     </div>
 
     {/* Equipment Included */}
-    <div className="franchise-block">
+    <div className="franchise-block animate-on-scroll">
       <h2 className="block-title">Equipment Included</h2>
       <div className="equipment-grid">
         {equipment.map((item, index) => (
@@ -175,7 +201,7 @@ const FranchiseFullContent = ({
     </div>
 
     {/* Two Column Layout: Requirements + Benefits */}
-    <div className="two-column-layout">
+    <div className="two-column-layout animate-on-scroll">
       {/* Franchise Requirements */}
       <div className="franchise-block">
         <h2 className="block-title">Franchise Requirements</h2>
@@ -204,7 +230,7 @@ const FranchiseFullContent = ({
     </div>
 
     {/* Profit Potential */}
-    <div className="profit-banner">
+    <div className="profit-banner animate-on-scroll">
       <h2>Profit Potential</h2>
       <p className="profit-amount">₹2.5 Lakhs+ Monthly Profit</p>
       <p className="profit-note">
@@ -213,7 +239,7 @@ const FranchiseFullContent = ({
     </div>
 
     {/* Contact & Enquiry */}
-    <div className="contact-enquiry-section">
+    <div className="contact-enquiry-section animate-on-scroll">
       <div className="contact-info">
         <h2 className="block-title">Contact Us</h2>
         <div className="contact-details">
@@ -239,30 +265,115 @@ const FranchiseFullContent = ({
       <div className="enquiry-form">
         <h2 className="block-title">Franchise Enquiry Form</h2>
         <form onSubmit={handleSubmit}>
+          <select
+            name="ownershipType"
+            value={formData.ownershipType}
+            onChange={handleChange}
+            required
+          >
+            <option value="individual">Individual</option>
+            <option value="partnership">Partnership</option>
+          </select>
+
           <input
             type="text"
             name="name"
-            placeholder="Your Name"
+            placeholder={formData.ownershipType === 'partnership' ? 'Partner 1 Name' : 'Full Name'}
             value={formData.name}
             onChange={handleChange}
             required
           />
-          <input
-            type="text"
-            name="location"
-            placeholder="Your Location"
-            value={formData.location}
-            onChange={handleChange}
-            required
-          />
+
+          {formData.ownershipType === 'partnership' && (
+            <input
+              type="text"
+              name="partnerName"
+              placeholder="Partner 2 Name"
+              value={formData.partnerName}
+              onChange={handleChange}
+              required
+            />
+          )}
+
           <input
             type="tel"
-            name="contact"
-            placeholder="Contact Number"
-            value={formData.contact}
+            name="phone"
+            placeholder="Phone Number"
+            value={formData.phone}
             onChange={handleChange}
             required
           />
+
+          <input
+            type="email"
+            name="email"
+            placeholder="Email Address"
+            value={formData.email}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="text"
+            name="area"
+            placeholder="Area / City"
+            value={formData.area}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="text"
+            name="address"
+            placeholder="Full Address"
+            value={formData.address}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="text"
+            name="shopLocation"
+            placeholder="Preferred Shop Location"
+            value={formData.shopLocation}
+            onChange={handleChange}
+            required
+          />
+
+          <input
+            type="text"
+            name="squareFeet"
+            placeholder="Available Space (sq. ft.)"
+            value={formData.squareFeet}
+            onChange={handleChange}
+            required
+          />
+
+          <select
+            name="experience"
+            value={formData.experience}
+            onChange={handleChange}
+            required
+          >
+            <option value="">Business Experience</option>
+            <option value="no-experience">No Experience</option>
+            <option value="1-3-years">1-3 Years</option>
+            <option value="3-5-years">3-5 Years</option>
+            <option value="5plus-years">5+ Years</option>
+          </select>
+
+          <select
+            name="investment"
+            value={formData.investment}
+            onChange={handleChange}
+            required
+          >
+            <option value="">Investment Capacity</option>
+            <option value="5-10-lakhs">₹5-10 Lakhs</option>
+            <option value="10-15-lakhs">₹10-15 Lakhs</option>
+            <option value="15plus-lakhs">₹15+ Lakhs</option>
+          </select>
+
           <button type="submit" className="btn btn-primary">Submit Enquiry</button>
         </form>
       </div>

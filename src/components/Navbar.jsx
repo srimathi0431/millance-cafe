@@ -37,7 +37,7 @@ const Navbar = () => {
     { id: 'about', label: 'About Us' },
     { id: 'menu', label: 'Our Menu' },
     { id: 'franchise', label: 'Franchise' },
-    { id: 'branches', label: 'Branches' },
+    { id: 'delivery', label: 'Delivery' },
     { id: 'contact', label: 'Contact Us' }
   ];
 
@@ -45,7 +45,7 @@ const Navbar = () => {
     <nav className={`navbar ${isScrolled ? 'scrolled' : ''}`}>
       <div className="navbar-container">
         <div className="navbar-logo" onClick={() => scrollToSection('home')}>
-          <span className="logo-icon">☕</span>
+          <img src="/logo1.png" alt="Millance Café Logo" className="logo-image" />
           <div className="logo-text">
             <span className="logo-name">Millance</span>
             <span className="logo-sub">Café</span>
