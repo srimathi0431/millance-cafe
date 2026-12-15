@@ -29,6 +29,30 @@
   object-fit: contain;
 }
 
+/* Desktop/Laptop - Bigger GIF */
+@media screen and (min-width: 1025px) {
+  .coffee-journey-gif {
+    max-width: 400px;
+    max-height: 320px;
+  }
+  
+  .coffee-journey {
+    max-width: 650px;
+  }
+}
+
+/* Tablet - Medium GIF */
+@media screen and (min-width: 769px) and (max-width: 1024px) {
+  .coffee-journey-gif {
+    max-width: 350px;
+    max-height: 270px;
+  }
+  
+  .coffee-journey {
+    max-width: 580px;
+  }
+}
+
 .coffee-art {
   width: 145px;
   height: 145px;

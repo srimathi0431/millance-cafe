@@ -69,17 +69,18 @@
 .category-card {
   background: var(--pure-white);
   padding: 30px 20px;
-  border-radius: 12px;
-  border: 2px solid var(--light-beige);
+  border-radius: 15px;
+  border: 3px solid var(--rich-gold);
   text-align: center;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 15px rgba(217, 154, 22, 0.15);
 }
 
 .category-card:hover {
   transform: translateY(-5px);
-  border-color: var(--rich-gold);
-  box-shadow: 0 15px 40px rgba(217, 154, 22, 0.2);
+  border-color: var(--dark-coffee);
+  border-width: 4px;
+  box-shadow: 0 15px 40px rgba(217, 154, 22, 0.3);
 }
 
 .category-icon {
@@ -117,16 +118,17 @@
 .feature-box {
   background: var(--light-beige);
   padding: 30px 25px;
-  border-radius: 12px;
-  border: 2px solid var(--champagne-gold);
+  border-radius: 15px;
+  border: 3px solid var(--rich-gold);
   transition: all 0.3s ease;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 15px rgba(217, 154, 22, 0.15);
 }
 
 .feature-box:hover {
   transform: translateY(-4px);
-  border-color: var(--rich-gold);
-  box-shadow: 0 12px 35px rgba(217, 154, 22, 0.25);
+  border-color: var(--dark-coffee);
+  border-width: 4px;
+  box-shadow: 0 12px 35px rgba(217, 154, 22, 0.3);
 }
 
 .feature-icon {
@@ -164,17 +166,18 @@
 .step-box {
   background: var(--pure-white);
   padding: 30px 20px;
-  border-radius: 12px;
-  border: 2px solid var(--light-beige);
+  border-radius: 15px;
+  border: 3px solid var(--rich-gold);
   text-align: center;
   transition: all 0.3s ease;
-  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+  box-shadow: 0 4px 15px rgba(217, 154, 22, 0.15);
 }
 
 .step-box:hover {
   transform: translateY(-4px);
-  border-color: var(--rich-gold);
-  box-shadow: 0 12px 30px rgba(217, 154, 22, 0.2);
+  border-color: var(--dark-coffee);
+  border-width: 4px;
+  box-shadow: 0 12px 30px rgba(217, 154, 22, 0.3);
 }
 
 .step-number {
@@ -378,10 +381,10 @@
 .newsletter-box {
   background: var(--pure-white);
   padding: 25px 20px;
-  border-radius: 12px;
-  border: 2px solid var(--light-beige);
+  border-radius: 15px;
+  border: 3px solid var(--rich-gold);
   text-align: center;
-  box-shadow: 0 2px 15px rgba(0, 0, 0, 0.08);
+  box-shadow: 0 4px 20px rgba(217, 154, 22, 0.2);
 }
 
 .newsletter-box h2 {

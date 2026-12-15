@@ -193,10 +193,32 @@ export default function CoffeeAnimation() {
   const [active, setActive] = useState(0);
 
   useEffect(() => {
-    const timer = setInterval(() => {
-      setActive(prev => (prev + 1) % 5);
-    }, 800); // Fast continuous change
-    return () => clearInterval(timer);
+    // Custom timing for each stage to match GIF - slowed down
+    // Stage 1 (Grinding) has 0.1sec pause, so longer duration
+    const stageDurations = [
+      800,  // Stage 0: Seeds (slower)
+      950,  // Stage 1: Grinding (800 + 150ms pause)
+      800,  // Stage 2: Brewing (slower)
+      800,  // Stage 3: Serving (slower)
+      800   // Stage 4: Delivery (slower)
+    ];
+    
+    let currentStage = 0;
+    let timeoutId;
+    
+    const scheduleNext = () => {
+      timeoutId = setTimeout(() => {
+        currentStage = (currentStage + 1) % 5;
+        setActive(currentStage);
+        scheduleNext();
+      }, stageDurations[currentStage]);
+    };
+    
+    scheduleNext();
+    
+    return () => {
+      clearTimeout(timeoutId);
+    };
   }, []);
 
   return (
