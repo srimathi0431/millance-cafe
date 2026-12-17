@@ -221,14 +221,33 @@
 /* Hero Section */
 /* Hero Section */
 .hero {
-  min-height: 100vh;
+  min-height: auto;
   display: flex;
   align-items: center;
-  padding: 120px 4% 80px;
+  padding: 110px 4% 50px;
   background: var(--warm-cream);
   position: relative;
   overflow: hidden;
 }
+
+@media (max-width: 968px) {
+  .hero {
+    padding: 90px 4% 30px;
+  }
+}
+
+@media (max-width: 480px) {
+  .hero {
+    padding: 80px 4% 20px;
+  }
+}
+
+@media (min-width: 1025px) and (min-height: 700px) and (orientation: landscape) {
+  .hero {
+    min-height: 100vh;
+  }
+}
+
 
 .hero::before {
   content: '';
@@ -1020,6 +1039,18 @@
   background: var(--dark-burgundy);
 }
 
+@media (max-width: 768px) {
+  .branches-section {
+    padding: 50px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .branches-section {
+    padding: 30px 0;
+  }
+}
+
 .branches-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
@@ -1063,6 +1094,18 @@
 .contact-section {
   padding: 100px 0;
   background: linear-gradient(135deg, var(--deep-burgundy) 0%, var(--dark-burgundy) 100%);
+}
+
+@media (max-width: 768px) {
+  .contact-section {
+    padding: 50px 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .contact-section {
+    padding: 30px 0;
+  }
 }
 
 .contact-content {
@@ -1330,11 +1373,6 @@
 }
 
 @media (max-width: 768px) {
-  .hero {
-    min-height: auto;
-    padding: 100px 4% 60px;
-  }
-
   .hero-welcome {
     font-size: 14px;
   }
